@@ -1,0 +1,252 @@
+<!-- Create an HTML file with one paragraph <p id="msg">Welcome Students</p> Just print the element Bonus : Change Text and Change Color. -->
+ <!DOCTYPE html>
+<html>
+<head>
+  <title>Change Text & Color</title>
+</head>
+<body>
+  <p id="msg">Welcome Students</p>
+
+  <script>
+    // Accessing elements by different methods
+    console.log(document.getElementById("msg")); 
+    console.log(document.getElementsByTagName("p")[0]); 
+    console.log(document.getElementsByClassName("para")[0]); 
+    console.log(document.querySelector("#msg")); 
+    console.log(document.querySelectorAll("p")[0]); 
+
+    // Bonus: Change Text and Color
+    let msgElement = document.getElementById("msg");
+    msgElement.textContent = "Hello JavaScript Learners!";
+    msgElement.style.color = "blue";
+    msgElement.style.fontSize = "24px";
+    msgElement.style.fontWeight = "bold";
+  </script>
+</body>
+</html>
+
+
+<!-- Use all methods to access the elements and print that elements -->
+ <!DOCTYPE html>
+<html>
+<head>
+  <title>Change Text & Color</title>
+</head>
+<body>
+  <h2>Accessing Elements in Different Ways</h2>
+  <p id="msg" class="para">Welcome Students</p>
+
+  <script>
+    //  getElementById()
+    let byId = document.getElementById("msg");
+    console.log("By ID:", byId);
+
+    //  getElementsByTagName()
+    let byTag = document.getElementsByTagName("p")[0];
+    console.log("By Tag Name:", byTag);
+
+    //  getElementsByClassName()
+    let byClass = document.getElementsByClassName("para")[0];
+    console.log("By Class Name:", byClass);
+
+    //  querySelector() – Bonus
+    let byQuerySelector = document.querySelector("#msg");
+    console.log("By querySelector:", byQuerySelector);
+
+    //  querySelectorAll()
+    let byQuerySelectorAll = document.querySelectorAll("p")[0];
+    console.log("By querySelectorAll:", byQuerySelectorAll);
+
+  
+    byId.textContent = "Hello JavaScript Learners!";
+    byId.style.color = "blue";
+    byId.style.fontSize = "22px";
+    byId.style.fontWeight = "bold";
+
+    // Print text content using different methods
+    console.log("Text using getElementById:", byId.textContent);
+    console.log("Text using getElementsByTagName:", byTag.textContent);
+    console.log("Text using getElementsByClassName:", byClass.textContent);
+    console.log("Text using querySelector:", byQuerySelector.textContent);
+    console.log("Text using querySelectorAll:", byQuerySelectorAll.textContent);
+  </script>
+</body>
+</html>
+
+
+<!-- Scope – Output-Based Questions -->
+  <!-- Output-Based Questions -->
+ 1.  var a = 10;
+function test() {
+  var a = 20;
+  console.log(a);
+}
+test();
+console.log(a);
+  output:20 
+10
+
+2.let x = 5;
+{
+  let x = 10;
+  console.log(x);
+}
+console.log(x);
+output:10
+15
+
+3.function outer() {
+  var x = 10;
+  function inner() {
+    console.log(x);
+  }
+  inner();
+}
+outer();
+output:10
+
+4.if (true) {
+  var a = 1;
+  let b = 2;
+  const c = 3;
+}
+console.log(a);
+console.log(typeof b);
+output:1
+undefined
+
+
+5.console.log(a);
+var a = 5;
+console.log(b);
+let b = 10;
+output:undefined
+ReferenceError
+
+
+
+ <!-- MCQs (Scope) -->
+  1.Which keyword is function-scoped in JavaScript?
+ a) var
+ b) let
+ c) const
+ d) all
+
+ ans:var
+
+ What will be the output?
+
+ function demo() {
+  if (true) {
+    var a = 10;
+    let b = 20;
+  }
+  console.log(a);
+  console.log(b);
+}
+demo();
+output:10
+ReferenceError
+
+Variables declared with let and const are in which phase before initialization?
+ a) Temporal Dead Zone
+ b) Block Phase
+ c) Variable Scope
+ d) Execution Context
+ans:temporal decl Zone
+
+Which statement is true?
+ a) Global scope is inside a function
+ b) Block scope applies only to var
+ c) Function scope applies to var
+ d) All variables are block-scoped
+ans:function scope applies to var
+
+<!-- Functions – Output-Based Questions & MCQs -->
+  <!-- Output-Based Questions -->
+function sayHi(name = "User") {
+  return "Hi " + name;
+}
+console.log(sayHi());
+console.log(sayHi("Noorjahan"));
+output:Hi User
+Hi Noorjahan
+
+
+greet();
+function greet() {
+  console.log("Hello!");
+}
+output:Hello!
+
+
+var greet = function() {
+  console.log("Hi there!");
+};
+greet();
+output:Hi there!
+
+
+let a = 10;
+function show() {
+  console.log(a);
+  let a = 20;
+}
+show();
+output:ReferenceError
+
+
+(function() {
+  console.log("IIFE executed");
+})();
+
+output:IIFE executed
+
+
+
+<!-- MCQs (Functions) -->
+ Which of the following is hoisted?
+ a) Function declaration
+ b) Function expression
+ c) Arrow function
+ d) All
+ans:a
+
+ var greet = function() {
+  console.log("Hello");
+};
+greet();
+ a) Hello
+ b) Error
+ c) Undefined
+ d) ReferenceError
+ans:a
+
+ What happens if you call a function before declaration?
+
+ sayHello();
+function sayHello() {
+  console.log("Hi!");
+}
+ a) Error
+ b) Undefined
+ c) Prints Hi!
+ d) ReferenceError
+ans:c
+
+ Which type of function does not have its own this keyword?
+ a) Arrow function
+ b) Function declaration
+ c) Function expression
+ d) Constructor function
+ans:a
+
+
+
+
+
+
+
+
+
+
